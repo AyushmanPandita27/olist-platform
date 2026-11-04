@@ -1,0 +1,15 @@
+services:
+  source-db:
+    image: postgres:16
+    container_name: olist-source-db
+    environment:
+      POSTGRES_USER: ${SOURCE_DB_USER}
+      POSTGRES_PASSWORD: ${SOURCE_DB_PASSWORD}
+      POSTGRES_DB: ${SOURCE_DB_NAME}
+    ports:
+      - "5433:5432"
+    volumes:
+      - source-db-data:/var/lib/postgresql/data
+
+volumes:
+  source-db-data:

@@ -1,0 +1,11 @@
+# secrets
+.env
+
+# data files (keep the folder, ignore its contents)
+data/raw/olist/*
+!data/raw/olist/.gitkeep
+
+# python junk
+__pycache__/
+*.pyc
+.venv/
