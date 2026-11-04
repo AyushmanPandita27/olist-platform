@@ -11,5 +11,22 @@ services:
     volumes:
       - source-db-data:/var/lib/postgresql/data
 
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: olist-lake
+    environment:
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ADDRESS: 0.0.0.0:9001
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ACCESS_KEY: ${LAKE_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${LAKE_SECRET_KEY}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - lake-data:/data
+
 volumes:
   source-db-data:
+  lake-data:
