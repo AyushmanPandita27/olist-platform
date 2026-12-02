@@ -27,6 +27,22 @@ services:
     volumes:
       - lake-data:/data
 
+  airflow-db:
+    image: postgres:16
+    container_name: olist-airflow-db
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 volumes:
   source-db-data:
   lake-data:
+  airflow-db-data:
