@@ -59,6 +59,18 @@ services:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__CORE__LOAD_EXAMPLES: "False"
       AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "True"
+      ##UPDATED
+      PYTHONPATH: /opt/airflow/src
+      SOURCE_DB_HOST: source-db
+      SOURCE_DB_PORT: "5432"
+      SOURCE_DB_USER: ${SOURCE_DB_USER}
+      SOURCE_DB_PASSWORD: ${SOURCE_DB_PASSWORD}
+      SOURCE_DB_NAME: ${SOURCE_DB_NAME}
+      LAKE_ENDPOINT: http://rustfs:9000
+      LAKE_BUCKET: ${LAKE_BUCKET}
+      AWS_ACCESS_KEY_ID: ${LAKE_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${LAKE_SECRET_KEY}
+      AWS_DEFAULT_REGION: us-east-1
     ports:
       - "8080:8080"
     volumes:
